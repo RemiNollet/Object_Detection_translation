@@ -1,0 +1,228 @@
+{
+  "person": {
+    "korean": "사람",
+    "romanization": "saram",
+    "french": "personne"
+  },
+  "bicycle": {
+    "korean": "자전거",
+    "romanization": "jajeongeo",
+    "french": "vélo"
+  },
+  "car": {
+    "korean": "자동차",
+    "romanization": "jadongcha",
+    "french": "voiture"
+  },
+  "motorcycle": {
+    "korean": "오토바이",
+    "romanization": "otobai",
+    "french": "moto"
+  },
+  "bus": {
+    "korean": "버스",
+    "romanization": "beoseu",
+    "french": "bus"
+  },
+  "truck": {
+    "korean": "트럭",
+    "romanization": "teureok",
+    "french": "camion"
+  },
+  "traffic light": {
+    "korean": "신호등",
+    "romanization": "sinhodeung",
+    "french": "feu de circulation"
+  },
+  "bench": {
+    "korean": "벤치",
+    "romanization": "benchi",
+    "french": "banc"
+  },
+  "bird": {
+    "korean": "새",
+    "romanization": "sae",
+    "french": "oiseau"
+  },
+  "cat": {
+    "korean": "고양이",
+    "romanization": "goyangi",
+    "french": "chat"
+  },
+  "dog": {
+    "korean": "강아지",
+    "romanization": "gangaji",
+    "french": "chien"
+  },
+  "backpack": {
+    "korean": "가방",
+    "romanization": "gabang",
+    "french": "sac à dos"
+  },
+  "umbrella": {
+    "korean": "우산",
+    "romanization": "usan",
+    "french": "parapluie"
+  },
+  "handbag": {
+    "korean": "핸드백",
+    "romanization": "haendeubaek",
+    "french": "sac à main"
+  },
+  "tie": {
+    "korean": "넥타이",
+    "romanization": "nektai",
+    "french": "cravate"
+  },
+  "suitcase": {
+    "korean": "여행가방",
+    "romanization": "yeohaenggabang",
+    "french": "valise"
+  },
+  "bottle": {
+    "korean": "병",
+    "romanization": "byeong",
+    "french": "bouteille"
+  },
+  "cup": {
+    "korean": "컵",
+    "romanization": "keop",
+    "french": "tasse"
+  },
+  "fork": {
+    "korean": "포크",
+    "romanization": "pokeu",
+    "french": "fourchette"
+  },
+  "knife": {
+    "korean": "칼",
+    "romanization": "kal",
+    "french": "couteau"
+  },
+  "spoon": {
+    "korean": "숟가락",
+    "romanization": "sutgarak",
+    "french": "cuillère"
+  },
+  "bowl": {
+    "korean": "그릇",
+    "romanization": "geureut",
+    "french": "bol"
+  },
+  "banana": {
+    "korean": "바나나",
+    "romanization": "banana",
+    "french": "banane"
+  },
+  "apple": {
+    "korean": "사과",
+    "romanization": "sagwa",
+    "french": "pomme"
+  },
+  "orange": {
+    "korean": "오렌지",
+    "romanization": "orenji",
+    "french": "orange"
+  },
+  "broccoli": {
+    "korean": "브로콜리",
+    "romanization": "beurokolli",
+    "french": "brocoli"
+  },
+  "carrot": {
+    "korean": "당근",
+    "romanization": "danggeun",
+    "french": "carotte"
+  },
+  "pizza": {
+    "korean": "피자",
+    "romanization": "pija",
+    "french": "pizza"
+  },
+  "donut": {
+    "korean": "도넛",
+    "romanization": "doneot",
+    "french": "beignet"
+  },
+  "cake": {
+    "korean": "케이크",
+    "romanization": "keikeu",
+    "french": "gâteau"
+  },
+  "chair": {
+    "korean": "의자",
+    "romanization": "uija",
+    "french": "chaise"
+  },
+  "couch": {
+    "korean": "소파",
+    "romanization": "sopa",
+    "french": "canapé"
+  },
+  "potted plant": {
+    "korean": "화분",
+    "romanization": "hwabun",
+    "french": "plante en pot"
+  },
+  "bed": {
+    "korean": "침대",
+    "romanization": "chimdae",
+    "french": "lit"
+  },
+  "dining table": {
+    "korean": "식탁",
+    "romanization": "siktak",
+    "french": "table à manger"
+  },
+  "tv": {
+    "korean": "텔레비전",
+    "romanization": "tellebijeon",
+    "french": "télévision"
+  },
+  "laptop": {
+    "korean": "노트북",
+    "romanization": "noteubuk",
+    "french": "ordinateur portable"
+  },
+  "mouse": {
+    "korean": "마우스",
+    "romanization": "mauseu",
+    "french": "souris"
+  },
+  "keyboard": {
+    "korean": "키보드",
+    "romanization": "kibodeu",
+    "french": "clavier"
+  },
+  "cell phone": {
+    "korean": "휴대폰",
+    "romanization": "hyudaepon",
+    "french": "téléphone portable"
+  },
+  "book": {
+    "korean": "책",
+    "romanization": "chaek",
+    "french": "livre"
+  },
+  "clock": {
+    "korean": "시계",
+    "romanization": "sigye",
+    "french": "horloge"
+  },
+  "vase": {
+    "korean": "꽃병",
+    "romanization": "kkotbyeong",
+    "french": "vase"
+  },
+  "teddy bear": {
+    "korean": "곰인형",
+    "romanization": "gominhyeong",
+    "french": "ours en peluche"
+  },
+  "toothbrush": {
+    "korean": "칫솔",
+    "romanization": "chitsol",
+    "french": "brosse à dents"
+  }
+}
+
