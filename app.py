@@ -25,7 +25,7 @@ from vocabulary import get_entry, labels_with_vocab, load_vocabulary
 
 
 st.set_page_config(
-    page_title="Visual Vocabulary Learning Assistant",
+    page_title="시각 어휘 학습 보조 도구",
     page_icon="📷",
     layout="wide",
 )
@@ -52,22 +52,20 @@ def get_vocabulary():
 
 def main() -> None:
     # ----- Page header & explanation -----
-    st.title("Visual Vocabulary Learning Assistant")
+    st.title("시각 어휘 학습 보조 도구")
     st.markdown(
         """
-        This prototype explores how **real-time object detection** can support
-        **foreign language vocabulary learning**.
+        이 프로토타입은 **실시간 물체 인식** 기술이 **외국어 어휘 학습**을 어떻게 지원할 수 있는지 탐구합니다.
 
-        - The webcam feed is analysed using a pretrained **YOLOv8** model.
-        - Detected everyday objects are mapped to a small **Korean–French dictionary**.
-        - In *Learning Mode*, you are quizzed on the Korean words for objects
-          that appear in the scene.
+        - 웹캠 영상은 사전 학습된 **YOLOv8** 모델을 사용하여 분석됩니다.
+        - 감지된 일상 물체들은 작은 **한국어-프랑스어 사전**에 매핑됩니다.
+        - *학습 모드*가 활성화되면, 화면에 나타나는 물체들에 대한 한국어 단어를 퀴즈로 학습할 수 있습니다.
         """
     )
 
     # Sidebar controls
-    st.sidebar.header("Configuration")
-    learning_mode = st.sidebar.toggle("Learning Mode (학습 모드)", value=True)
+    st.sidebar.header("설정")
+    learning_mode = st.sidebar.toggle("학습 모드", value=True)
     st.sidebar.markdown("---")
 
     # Initialize state for quiz and scoring
@@ -81,10 +79,10 @@ def main() -> None:
     col_left, col_right = st.columns([2, 1])
 
     with col_left:
-        st.subheader("1. Real-time Object Detection")
-        st.caption("Use your webcam and show everyday objects to the camera.")
+        st.subheader("1. 실시간 물체 인식")
+        st.caption("웹캠을 사용하여 일상 물체를 카메라에 보여주세요.")
 
-        img_file_buffer = st.camera_input("Webcam feed", key="webcam")
+        img_file_buffer = st.camera_input("웹캠 영상", key="webcam")
 
         detected_labels: List[str] = []
 
@@ -100,25 +98,24 @@ def main() -> None:
 
             # Display annotated frame in RGB format
             frame_rgb = cv2.cvtColor(annotated_bgr, cv2.COLOR_BGR2RGB)
-            st.image(frame_rgb, channels="RGB", caption="Detected objects")
+            st.image(frame_rgb, channels="RGB", caption="감지된 물체")
 
             if not detections:
                 st.info(
-                    "Aucun objet détecté pour l'instant. Essayez de rapprocher un objet du cadre."
+                    "아직 감지된 물체가 없습니다. 물체를 프레임에 더 가까이 가져가 보세요."
                 )
 
     with col_right:
-        st.subheader("2. Vocabulary Mapping (한국어 – Français)")
+        st.subheader("2. 어휘 매핑 (한국어 – 프랑스어)")
 
         if not detected_labels:
-            st.write("Montrez un objet à la caméra pour voir le vocabulaire correspondant.")
+            st.write("카메라에 물체를 보여주시면 해당 어휘를 확인할 수 있습니다.")
         else:
             known_labels = labels_with_vocab(detected_labels, vocab)
 
             if not known_labels:
                 st.warning(
-                    "Des objets ont été détectés, mais ils ne font pas partie "
-                    "du petit dictionnaire de cette démo."
+                    "물체가 감지되었지만 이 데모의 작은 사전에 포함되지 않았습니다."
                 )
             else:
                 for lbl in known_labels:
@@ -131,12 +128,11 @@ def main() -> None:
                     )
 
         st.markdown("---")
-        st.subheader("3. Learning Mode Quiz")
+        st.subheader("3. 학습 모드 퀴즈")
 
         if not learning_mode:
             st.info(
-                "Activez *Learning Mode* dans la barre latérale pour recevoir des questions "
-                "sur le vocabulaire coréen."
+                "사이드바에서 *학습 모드*를 활성화하면 한국어 어휘에 대한 질문을 받을 수 있습니다."
             )
         else:
             # Only ask questions about objects that we (a) see and (b) know in the dictionary.
@@ -144,51 +140,76 @@ def main() -> None:
 
             if not candidate_labels:
                 st.write(
-                    "Pour commencer le quiz, montrez un objet pris en charge par le dictionnaire "
-                    "(par exemple: 책, 사과, 가방, 의자...)."
+                    "퀴즈를 시작하려면 사전에 포함된 물체를 보여주세요 "
+                    "(예: 책, 사과, 가방, 의자...)."
                 )
             else:
-                # Choose (or keep) the current target label
-                target_label = choose_question(st.session_state, candidate_labels)
-                target_entry = get_entry(target_label, vocab)
-
-                if target_entry:
-                    st.markdown(
-                        f"**Question**: Comment dit-on **{target_label}** "
-                        f"en coréen ? *(indice français : {target_entry['french']})*"
-                    )
-
+                # Quiz all detected words, not just one
+                st.markdown("**다음 물체들의 한국어 단어를 입력하세요:**")
+                
+                # Initialize quiz answers state if needed
+                if "quiz_answers" not in st.session_state:
+                    st.session_state["quiz_answers"] = {}
+                
+                # Track which labels we've quizzed in this frame
+                current_frame_labels = set(candidate_labels)
+                
+                # Remove answers for labels that are no longer visible
+                labels_to_remove = [
+                    lbl for lbl in st.session_state["quiz_answers"].keys()
+                    if lbl not in current_frame_labels
+                ]
+                for lbl in labels_to_remove:
+                    del st.session_state["quiz_answers"][lbl]
+                
+                # Create quiz for each detected label
+                for idx, target_label in enumerate(sorted(candidate_labels)):
+                    target_entry = get_entry(target_label, vocab)
+                    if not target_entry:
+                        continue
+                    
+                    st.markdown(f"**{idx + 1}. {target_label}** (프랑스어: {target_entry['french']})")
+                    
+                    answer_key = f"quiz_answer_{target_label}"
                     user_answer = st.text_input(
-                        "Votre réponse (en 한글 ou en romanisation)",
-                        key="quiz_user_answer",
+                        f"한국어 단어를 입력하세요 (한글 또는 로마자)",
+                        key=answer_key,
+                        value=st.session_state["quiz_answers"].get(target_label, ""),
                     )
-
-                    if st.button("Vérifier ma réponse"):
+                    
+                    # Store answer in session state
+                    st.session_state["quiz_answers"][target_label] = user_answer
+                    
+                    # Check answer button for this specific word
+                    check_key = f"check_{target_label}"
+                    if st.button(f"답 확인", key=check_key):
                         is_correct, message = check_answer(
                             user_answer,
                             korean=target_entry["korean"],
                             romanization=target_entry["romanization"],
                         )
-
+                        
                         # Update score
                         st.session_state["quiz_attempts"] += 1
                         if is_correct:
                             st.session_state["quiz_correct"] += 1
-
+                        
                         if is_correct:
                             st.success(message)
                         else:
                             st.error(message)
                             st.info(
-                                f"✅ Réponse correcte : "
+                                f"✅ 정답: "
                                 f"`{target_entry['korean']}` "
                                 f"({target_entry['romanization']}) – "
                                 f"{target_entry['french']}"
                             )
+                    
+                    st.markdown("---")
 
         # ----- Feedback tracking -----
         st.markdown("---")
-        st.subheader("4. Session Feedback")
+        st.subheader("4. 세션 피드백")
 
         correct = int(st.session_state.get("quiz_correct", 0))
         attempts = int(st.session_state.get("quiz_attempts", 0))
@@ -196,11 +217,11 @@ def main() -> None:
 
         col_a, col_b, col_c = st.columns(3)
         with col_a:
-            st.metric("Réponses correctes", correct)
+            st.metric("정답 수", correct)
         with col_b:
-            st.metric("Nombre de tentatives", attempts)
+            st.metric("시도 횟수", attempts)
         with col_c:
-            st.metric("Précision", f"{accuracy:.1f} %")
+            st.metric("정확도", f"{accuracy:.1f}%")
 
 
 if __name__ == "__main__":

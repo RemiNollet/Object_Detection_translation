@@ -80,20 +80,20 @@ def check_answer(
     is_correct, feedback_message
     """
     if not user_answer:
-        return False, "Veuillez entrer une réponse."
+        return False, "답을 입력해주세요."
 
     user_raw = user_answer.strip()
 
     # Exact Hangul comparison (case-insensitive for safety, though Hangul has no case)
     if user_raw == korean:
-        return True, "Parfait ! Vous avez écrit le mot coréen correctement."
+        return True, "완벽합니다! 한국어 단어를 정확히 입력하셨습니다."
 
     # Romanization comparison (space/ hyphen-insensitive)
     if _normalize_answer(user_raw) == _normalize_answer(romanization):
-        return True, "Correct (romanisation acceptée)."
+        return True, "정답입니다 (로마자 입력도 인정됩니다)."
 
     return (
         False,
-        "Ce n'est pas tout à fait ça. Essayez encore ou regardez la réponse correcte ci-dessous.",
+        "정답이 아닙니다. 다시 시도하거나 아래 정답을 확인해보세요.",
     )
 
